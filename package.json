@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon src/socket-back.js"
+    "dev": "nodemon --env-file=.env src/socket-back.js"
   },
   "repository": {
     "type": "git",
@@ -21,6 +21,7 @@
   "homepage": "https://github.com/DanielGranato/nodejs-socketio-realtime#readme",
   "dependencies": {
     "express": "^5.3.0",
+    "mongodb": "^7.10.1",
     "nodemon": "^3.1.14",
     "socket.io": "^4.8.4"
   }
