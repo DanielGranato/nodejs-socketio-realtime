@@ -1,5 +1,9 @@
 import { documentosColecao } from "./dbconnect.js";
 
+function obterDocumentos() {
+  return documentosColecao.find().toArray();
+}
+
 function encontrarDocumento(nome) {
   const documento = documentosColecao.findOne({
     nome,
@@ -23,4 +27,4 @@ function atualizaDocumento(nome, texto) {
   return atualizacao;
 }
 
-export { encontrarDocumento, atualizaDocumento };
+export { obterDocumentos, encontrarDocumento, atualizaDocumento };
