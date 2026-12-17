@@ -3,6 +3,7 @@ import {
   obterDocumentos,
   encontrarDocumento,
   atualizaDocumento,
+  adicionarDocumento,
 } from "./documentosDB.js";
 
 io.on("connection", (socket) => {
@@ -12,6 +13,20 @@ io.on("connection", (socket) => {
     const documentos = await obterDocumentos();
 
     devolverDocumentos(documentos);
+  });
+
+  socket.on("adicionar_documento", async (nome, responder) => {
+    const documentoExiste = await encontrarDocumento(nome);
+
+    if (documentoExiste) {
+      responder(false);
+      return;
+    }
+
+    await adicionarDocumento(nome);
+
+    io.emit("adicionar_documento_interface", nome);
+    responder(true);
   });
 
   socket.on("selecionar_documento", async (nomeDocumento, devolverTexto) => {

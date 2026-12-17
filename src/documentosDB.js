@@ -12,6 +12,13 @@ function encontrarDocumento(nome) {
   return documento;
 }
 
+function adicionarDocumento(nome) {
+  return documentosColecao.insertOne({
+    nome,
+    texto: "",
+  });
+}
+
 function atualizaDocumento(nome, texto) {
   const atualizacao = documentosColecao.updateOne(
     {
@@ -27,4 +34,4 @@ function atualizaDocumento(nome, texto) {
   return atualizacao;
 }
 
-export { obterDocumentos, encontrarDocumento, atualizaDocumento };
+export { obterDocumentos, adicionarDocumento, encontrarDocumento, atualizaDocumento };
