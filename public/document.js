@@ -1,6 +1,7 @@
 import {
     emitirTextoEditor,
     selecionarDocumento,
+    emitirExcluirDocumento,
   } from "./socket-front-document.js";
   
   const parametros = new URLSearchParams(window.location.search);
@@ -24,4 +25,19 @@ import {
     textoEditor.value = texto;
   }
   
-  export { atualizaTextoEditor };
+  const botaoExcluir = document.getElementById("delete-document");
+
+  botaoExcluir.addEventListener("click", () => {
+    if (confirm(`Delete the document "${nomeDocumento}"?`)) {
+      emitirExcluirDocumento(nomeDocumento);
+    }
+  });
+
+  function alertarERedirecionar(nome) {
+    if (nome === nomeDocumento) {
+      alert(`Document "${nome}" was deleted.`);
+      window.location.href = "index.html";
+    }
+  }
+
+  export { atualizaTextoEditor, alertarERedirecionar };

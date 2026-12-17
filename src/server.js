@@ -3,6 +3,7 @@ import url from "url";
 import path from "path";
 import http from "http";
 import { Server } from "socket.io";
+import "./dbconnect.js";
 
 const app = express();
 const PORT = process.env.porta || 3000;
