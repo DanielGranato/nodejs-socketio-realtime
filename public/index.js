@@ -38,4 +38,12 @@ obterDocumentos((documentos) => {
   });
 });
 
-export { inserirLinkDocumento };
+function removerLinkDocumento(nome) {
+  const link = [...listaDocumentos.children].find((item) => {
+    return item.textContent === nome;
+  });
+
+  link?.remove();
+}
+
+export { inserirLinkDocumento, removerLinkDocumento };

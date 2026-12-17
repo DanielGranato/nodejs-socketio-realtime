@@ -1,4 +1,4 @@
-import { inserirLinkDocumento } from "./index.js";
+import { inserirLinkDocumento, removerLinkDocumento } from "./index.js";
 
 const socket = io();
 
@@ -12,6 +12,10 @@ function emitirAdicionarDocumento(nome, tratarResposta) {
 
 socket.on("adicionar_documento_interface", (nome) => {
   inserirLinkDocumento(nome);
+});
+
+socket.on("excluir_documento_sucesso", (nome) => {
+  removerLinkDocumento(nome);
 });
 
 export { obterDocumentos, emitirAdicionarDocumento };

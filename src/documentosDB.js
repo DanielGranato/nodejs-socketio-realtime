@@ -34,4 +34,10 @@ function atualizaDocumento(nome, texto) {
   return atualizacao;
 }
 
-export { obterDocumentos, adicionarDocumento, encontrarDocumento, atualizaDocumento };
+function excluirDocumento(nome) {
+  return documentosColecao.deleteOne({
+    nome,
+  });
+}
+
+export { excluirDocumento, obterDocumentos, adicionarDocumento, encontrarDocumento, atualizaDocumento };

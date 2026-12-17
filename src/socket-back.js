@@ -4,6 +4,7 @@ import {
   encontrarDocumento,
   atualizaDocumento,
   adicionarDocumento,
+  excluirDocumento,
 } from "./documentosDB.js";
 
 io.on("connection", (socket) => {
@@ -27,6 +28,14 @@ io.on("connection", (socket) => {
 
     io.emit("adicionar_documento_interface", nome);
     responder(true);
+  });
+
+  socket.on("excluir_documento", async (nome) => {
+    const resultado = await excluirDocumento(nome);
+
+    if (resultado.deletedCount) {
+      io.emit("excluir_documento_sucesso", nome);
+    }
   });
 
   socket.on("selecionar_documento", async (nomeDocumento, devolverTexto) => {
